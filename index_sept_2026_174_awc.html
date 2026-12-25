@@ -358,7 +358,7 @@ async function submitAndGenerateAndSave() {
   document.getElementById("modeBar").style.display="flex";
   renderAllVouchers(); applyEditMode();
   const fullPayload=buildFullBillPayload();
-  if (!SHEET_API_URL || SHEET_API_URL.includes("YOUR_NEW_APPS_SCRIPT")) setSheetStatus("Paste Apps Script Web App URL in SHEET_API_URL","#c62828");
+  if (!SHEET_API_URL || SHEET_API_URL.includes("https://script.google.com/macros/s/AKfycbwEo0EhtUF3oZ-cbtuD8JNd_LPDlfoE9iR7icijeojzSt-MOkd8UEZnchIns6DYAEvibw/exec")) setSheetStatus("Paste Apps Script Web App URL in SHEET_API_URL","#c62828");
   else {
     setSheetStatus("Google Sheet: Saving ("+fullPayload.targetSheetName+")...","#ef6c00");
     try { await fetch(SHEET_API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(fullPayload)}); setSheetStatus("Google Sheet: Saved ("+fullPayload.targetSheetName+")","#2e7d32"); }
